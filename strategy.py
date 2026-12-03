@@ -28,17 +28,19 @@ an entry that was happening anyway.
 BPS = 10_000
 
 PARAMS = {
-    # carry
-    "weight_bps": 1400,          # per asset, of equity
+    # carry: 7% of equity per asset, so about 28% invested, which is where the slice set puts
+    # the best worst case for a dev margin that still clears the gate comfortably
+    "weight_bps": 700,           # per asset, of equity
     "tranches": 3,
     "first_entry": 6,
     "tranche_gap": 7,
     "tilt_bps": 500,             # most a lag tilt may move one asset's weight
     "lag_bars": 10,
     # risk
-    "port_stop_bps": 130.0,      # equity below this far from its peak: book off
-    "asset_stop_bps": 320.0,     # one asset this far below its own peak close: that one off
-    "cooldown_bars": 90,
+    "port_stop_bps": 60.0,       # equity below this far from its peak: book off
+    "asset_stop_bps": 220.0,     # one asset this far below its own peak close: that one off
+    "trail_bps": 220.0,
+    "cooldown_bars": 60,
     "max_reentries": 2,
     "reentry_trend_bps": 6.0,
     "reentry_bars": 30,
@@ -52,10 +54,10 @@ PARAMS = {
     "ema_slow": 180,
     # guardrail round trips
     "micro_notional": 1_500_000,
-    "micro_first": 30,
-    "micro_every": 55,
+    "micro_first": 25,
+    "micro_every": 45,
     "micro_hold": 2,
-    "micro_pairs": 10,
+    "micro_pairs": 14,
     "micro_retry": 6,
     # order guards
     "buy_slip_bps": 60,

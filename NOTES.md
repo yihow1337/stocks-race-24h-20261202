@@ -38,21 +38,19 @@ buy-and-hold pays there.
 ## Local grade (kit dev window, `grade-local --driver process`)
 
 ```
-net_pnl_quote_units  2511469      (+2.511469 USDC)
-return               0.002511469
-max_drawdown         0.007050130
-trades               33           (guardrail: >= 20)
+net_pnl_quote_units  2086659      (+2.086659 USDC)
+return               0.002086659
+max_drawdown         0.002545063
+trades               41           (guardrail: >= 20)
 rejected             0
 distinct_symbols     4
-fees_quote_units     1153787
-exposure             0.513242138
-sharpe               0.009524609
+fees_quote_units     604954
+exposure             0.231820165
+sharpe               0.019546424
 win_rate             0.600000000
-interval (90%)       +0.419192 .. +4.808618 USDC
+interval (90%)       +0.164311 .. +3.911768 USDC
 status               finished, valid, l1.reproduced = true
 ```
-
-Per symbol: NVDAX +0.756, TSLAX +1.648, QQQX +0.156, SPYX -0.049 USDC.
 
 ## Robustness, not dev PnL
 
@@ -64,16 +62,32 @@ not the best on the dev window; they are the ones whose worst slice is shallow.
 
 ```
 slice        net    trades   maxDD   fees    equal-weight hold
-dev-full    +2.51     33    0.0071  1.154       +5.78
-dev-rev     -4.56     33    0.0114  1.191       -5.73
-q1          +3.46     23    0.0059  1.167      +15.74
-q1-rev      -5.94     24    0.0081  1.251      -15.43
-h180        +8.18     30    0.0042  1.160      +20.20
-h180-rev    -6.61     30    0.0088  1.259      -19.65
-h900        -6.94     30    0.0081  1.141       -7.84
-dev-x2     +11.14     34    0.0098  1.163      +11.56
--> over all 18 slices: worst -6.94, median -1.69, mean -0.60, max drawdown 1.6%
+dev-full    +2.09     41    0.0026  0.605       +5.78
+dev-rev     -0.55     40    0.0044  0.693       -5.73
+q1          +0.60     25    0.0032  0.653      +15.74
+q1-rev      -2.68     26    0.0039  0.743      -15.43
+h180        +3.14     34    0.0014  0.602      +20.20
+h180-rev    -3.23     35    0.0044  0.754      -19.65
+h900        -3.35     35    0.0037  0.590       -7.84
+dev-x2      +1.98     40    0.0041  0.613      +11.56
+-> over all 18 slices: worst -3.35, median -0.38, mean -0.39, max drawdown 0.73%
 ```
+
+Two things that sweep settled, each measured against the same exposure with the rule switched
+off, over 24 paired slices:
+
+- The per-asset trailing stop pays for itself at every exposure (at 24% invested the mean goes
+  from -0.58 to -0.39 USDC; at 40%, from -0.81 to -0.62), because it drops the one asset that
+  keeps sliding instead of the whole book.
+- The portfolio stop roughly halves the worst slice (at 56% invested: -11.96 with no stop and a
+  3.1% drawdown, against -8.11 and 0.9% with it), which is what keeps the drawdown guardrail far
+  away even on a tape twice as volatile as the dev window's.
+
+Exposure is the one dial that moves everything, and the mean over paired slices is close to the
+fee it pays, which is the honest reading of this market: there is no minute-scale edge here big
+enough to beat 32 bps, so the bot buys a small, cheap amount of carry, protects it, and spends
+almost nothing on the trade count. 28% invested is where the worst slice is shallow while the
+dev margin still clears the gate with room.
 
 The local simulator used for those slices reproduces the grader exactly on the dev window (same
 net PnL to the micro-USDC, same 33 trades, same drawdown, same fees), so the slice numbers are

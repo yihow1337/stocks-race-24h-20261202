@@ -10,7 +10,10 @@ so the bot keeps turnover near the floor: it averages into a partial, lag-tilted
 first bars of the window and holds it, with a stop from peak equity and a wider per-asset stop to
 take the book off in a sustained decline, and limited re-entry once the basket turns back up. The
 20-trade guardrail is met with round trips at just over the 1 USDC minimum, where the same 32 bps
-costs a third of a cent, which leaves the carry paying about 1.15 USDC of fees over a window.
+costs a third of a cent, which leaves the whole bot paying about 0.6 USDC of fees over a window.
+On the kit's dev window it makes +2.09 USDC with 41 trades and a 0.25% maximum drawdown; its
+parameters were chosen for the shallowest worst case over 24 slices of the tape, forward and
+reversed, rather than for that number.
 
 ## Run it
 
